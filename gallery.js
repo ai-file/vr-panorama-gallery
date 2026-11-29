@@ -26,19 +26,33 @@ function show(title, src, link, temporary = false) {
   const image = new Image();
   image.crossOrigin = 'anonymous';
   const release = () => { if (temporary) URL.revokeObjectURL(src); };
-  pendingImage = {
-    cancel() {
-      image.onload = null;
-      image.onerror = null;
-      release();
-    }
-  };
-  image.onload = () => {
+  let loadingTexture = false;
+
+  function cleanup() {
+    clearTimeout(timeout);
+    image.onload = null;
+    image.onerror = null;
+    sky.removeEventListener('materialtextureloaded', onTextureLoaded);
     pendingImage = null;
-    if (currentImage) currentImage.release();
-    currentImage = { release };
-    sky.setAttribute('src', image);
-    sky.setAttribute('color', '#ffffff');
+  }
+
+  function cancel() {
+    cleanup();
+    if (loadingTexture) sky.setAttribute('material', 'src', currentImage?.image ?? '');
+    release();
+  }
+
+  function fail(message) {
+    cancel();
+    share.disabled = !activeLink;
+    status.textContent = message;
+  }
+
+  function onTextureLoaded(event) {
+    if (event.target !== sky || event.detail?.src !== image) return;
+    cleanup();
+    currentImage?.release();
+    currentImage = { image, release };
     heading.textContent = title;
     document.title = title + ' · 环景';
     gallery.querySelector('[aria-current]')?.removeAttribute('aria-current');
@@ -49,12 +63,22 @@ function show(title, src, link, temporary = false) {
     if (Math.abs(image.naturalWidth / image.naturalHeight - 2) > 0.05) {
       status.textContent = '图片接近 2∶1 时显示效果最佳。' + status.textContent;
     }
+  }
+
+  const timeout = setTimeout(() => {
+    fail('全景加载超时，请重试或检查网络连接。');
+  }, 20000);
+  pendingImage = { cancel };
+  image.onload = () => {
+    loadingTexture = true;
+    // Clear the previous map so A-Frame emits an event for the new texture.
+    sky.setAttribute('material', 'src', '');
+    sky.addEventListener('materialtextureloaded', onTextureLoaded);
+    // Pass the decoded image directly to avoid a second request for the texture.
+    sky.setAttribute('material', { src: image, color: '#ffffff' });
   };
   image.onerror = () => {
-    pendingImage = null;
-    release();
-    share.disabled = !activeLink;
-    status.textContent = '全景图片加载失败，请检查文件格式、图片地址或跨域访问设置。';
+    fail('全景图片加载失败，请检查文件格式、图片地址或跨域访问设置。');
   };
   image.src = src;
 }
