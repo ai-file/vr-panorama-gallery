@@ -3,5 +3,10 @@
     "id": "sechelt",
     "title": "海湾 · Sechelt",
     "src": "https://cdn.aframe.io/360-image-gallery-boilerplate/img/sechelt.jpg"
+  },
+  {
+    "id": "jiefangbei",
+    "title": "解放碑全景",
+    "src": "panoramas/解放碑全景_修复压缩_2MB.jpg"
   }
 ]
