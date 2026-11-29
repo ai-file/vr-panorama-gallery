@@ -1,0 +1,21 @@
+:root { color-scheme: dark; font-family: system-ui, sans-serif; background: #091414; color: #edf6ef; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(92%, 1120px); margin: auto; padding-bottom: 2rem; }
+header { padding: 1.5rem 0; border-bottom: 1px solid #29413d; }
+header strong { color: #aaf3c7; letter-spacing: .08em; }
+header span { color: #c3d6ce; margin-left: .8rem; font-weight: 500; letter-spacing: 0; }
+.toolbar, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; }
+.toolbar { justify-content: space-between; gap: 0 .7rem; margin: .75rem 0; }
+h1 { font-size: clamp(1.4rem, 4vw, 2rem); }
+h2 { font-size: 1.25rem; }
+.viewer { height: clamp(280px, 58vh, 630px); background: #102425; border: 1px solid #29413d; border-radius: 1rem; overflow: hidden; }
+a-scene { width: 100%; height: 100%; }
+button, #gallery a { font: inherit; color: inherit; background: #17312e; border: 1px solid #365b51; border-radius: .65rem; padding: .6rem .9rem; }
+button:enabled, #gallery a { cursor: pointer; }
+button:disabled { opacity: .55; }
+:focus-visible { outline: 2px solid #adf9cb; outline-offset: 3px; }
+#gallery { display: flex; flex-wrap: wrap; gap: .65rem; }
+#gallery a { text-decoration: none; }
+#gallery a[aria-current] { background: #aaf3c7; color: #092119; }
+#status { min-height: 1.5em; color: #c3d6ce; }

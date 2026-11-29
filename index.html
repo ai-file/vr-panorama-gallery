@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="打开并分享 360° 全景图片，在浏览器或 VR 头显中观看。">
+  <title>环景 · 360° 全景图库</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <main>
+    <header><strong>环景 <span>360° 全景图库</span></strong></header>
+    <section aria-label="全景浏览器">
+      <div class="toolbar">
+        <h1 id="title">全景浏览</h1>
+        <div class="actions">
+          <button id="open" type="button">打开本地图</button>
+          <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+          <button id="share" type="button" disabled>复制分享链接</button>
+        </div>
+      </div>
+      <div class="viewer">
+        <a-scene embedded loading-screen="enabled: false" xr-mode-ui="XRMode: vr">
+          <a-sky id="sky" color="#102425"></a-sky>
+          <a-camera wasd-controls="enabled: false"></a-camera>
+        </a-scene>
+      </div>
+      <p id="status" role="status">正在打开图库…</p>
+    </section>
+    <nav aria-label="全景照片">
+      <h2>图库</h2>
+      <div id="gallery"></div>
+    </nav>
+  </main>
+</body>
+</html>
